@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SweetSmile — ауыз қуысы саулығы</title>
+<style>
+:root{--ink:#202536;--muted:#687084;--pink:#e65d91;--pale:#fff0f5;--line:#ececf2;--green:#168568;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#2b3150,#75405f);color:white;padding:34px 20px}
+.wrap{max-width:980px;margin:auto;padding:0 18px}header .wrap{padding-top:4px;padding-bottom:4px}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;opacity:.8}h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0}header p{max-width:700px;color:#f6eaf0}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}nav a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:30px;padding:7px 13px;font-size:13px}
+main{padding:28px 0 50px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 26px #2222}
+.card h2{font-size:20px;margin:0 0 8px}.card p,.hint{color:var(--muted);font-size:14px}
+.full{grid-column:1/-1}.tag{display:inline-block;background:var(--pale);color:#a82f62;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+label{display:block;font-weight:650;margin:15px 0 6px;font-size:14px}
+select,input{width:100%;padding:12px;border:1px solid #dfe1e9;border-radius:10px;background:white;color:var(--ink);font:inherit}
+button{border:0;border-radius:12px;padding:13px 18px;background:var(--pink);color:white;font-weight:750;font-size:15px;cursor:pointer;margin-top:18px}
+button.secondary{background:#343b58}button:hover{filter:brightness(.96)}
+.result{margin-top:16px;padding:16px;border-radius:13px;background:#f4f6fb;border:1px solid var(--line)}
+.metric{font-size:34px;font-weight:800;letter-spacing:-1px}.green{color:var(--green)}.amber{color:var(--amber)}.pink{color:#b83268}
+ul{padding-left:20px}li{margin:7px 0}.bar{height:10px;background:#eceef4;border-radius:20px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:var(--pink);width:0}
+.pill{display:inline-block;background:#f2f3f8;border-radius:8px;padding:5px 9px;margin:3px;font-size:12px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="kicker">Ғылыми негізделген профилактика құралы</div>
+<h1>SweetSmile</h1><p>Тәтті мен сусын әдеттеріңіздің ауыз қуысы саулығына ықпалын бағалап, өзіңізге арналған нақты профилактикалық жоспар құрыңыз.</p>
+<nav><a href="#audit">Әдеттер аудиті</a><a href="#sugar">Қант калькуляторы</a><a href="#plan">Жеке жоспар</a><a href="#knowledge">Білімді тексеру</a></nav></div></header>
+<main class="wrap"><div class="grid">
+<section class="card" id="audit"><span class="tag">01 · ЖЕКЕ АУДИТ</span><h2>Күнделікті әдеттеріңізді бағалаңыз</h2><p>Жауаптарыңызға сүйеніп, кариеске қатысты мінез-құлық факторларын көрсетеміз. Бұл медициналық диагноз емес.</p>
+<label for="sweet">Тәтті немесе қант қосылған тіскебасарды күніне неше рет тұтынасыз?</label><select id="sweet"><option value="0">Күнде емес / сирек</option><option value="1">Күніне 1 рет</option><option value="2">Күніне 2–3 рет</option><option value="3">Күніне 4 рет немесе жиі</option></select>
+<label for="drink">Қант қосылған сусындарды қаншалықты жиі ішесіз?</label><select id="drink"><option value="0">Ішпеймін немесе өте сирек</option><option value="1">Аптасына бірнеше рет</option><option value="2">Күніне 1 рет</option><option value="3">Күніне бірнеше рет</option></select>
+<label for="brush">Фторлы пастамен тісті күніне екі рет тазалайсыз ба?</label><select id="brush"><option value="0">Иә, тұрақты</option><option value="1">Кейде бір рет / тұрақсыз</option><option value="2">Жоқ</option></select>
+<label for="inter">Тісаралық кеңістікті тазалау әдетіңіз</label><select id="inter"><option value="0">Күн сайын</option><option value="1">Кейде</option><option value="2">Тазаламаймын</option></select>
+<label for="visit">Соңғы профилактикалық стоматолог тексеруі</label><select id="visit"><option value="0">Соңғы 6–12 айда</option><option value="1">1 жылдан астам уақыт бұрын</option><option value="2">Есімде жоқ / бармадым</option></select>
+<button data-action="audit">Нәтижені есептеу</button><div class="result" id="auditResult" aria-live="polite">Сұрақтарға жауап беріп, нәтижені есептеңіз.</div></section>
+<section class="card" id="sugar"><span class="tag">02 · ҚАНТ КАЛЬКУЛЯТОРЫ</span><h2>Қант мөлшерін түсініңіз</h2><p>Қаптамадағы «қант» мөлшерін енгізіңіз. Калькулятор оны шай қасықтың шамамен эквивалентіне айналдырады (1 шай қасық ≈ 4 г).</p>
+<label for="grams">Бір порциядағы қант, грамм</label><input id="grams" type="number" min="0" max="300" step="0.1" placeholder="Мысалы: 35">
+<label for="servings">Осындай порцияны қанша рет тұтынасыз?</label><select id="servings"><option value="1">1 порция</option><option value="2">2 порция</option><option value="3">3 порция</option><option value="4">4 порция</option></select>
+<button class="secondary" data-action="sugar">Қантты есептеу</button><div class="result" id="sugarResult" aria-live="polite">Мысалы, 35 г қант ≈ 8,75 шай қасық.</div></section>
+<section class="card full" id="plan"><span class="tag">03 · ӘРЕКЕТ ЖОСПАРЫ</span><h2>Ауыз қуысы саулығына арналған 7 күндік жоспар</h2><p>Күнделікті орындаған әрекеттеріңізді белгілеңіз. Белгілер осы құрылғының браузерінде сақталады.</p><div id="tasks"></div><div class="bar"><span id="progress"></span></div><p id="progressText">0 / 7 орындалды</p><button class="secondary" data-action="reset">Белгілерді жаңарту</button></section>
+<section class="card full" id="knowledge"><span class="tag">04 · БІЛІМДІ ТЕКСЕРУ</span><h2>Қай әрекет ғылыми тұрғыдан дұрыс?</h2><p>Қышқыл сусын ішкеннен кейін бірден тісті қатты ысқылап тазалау керек пе?</p>
+<select id="quiz"><option value="">Жауапты таңдаңыз</option><option value="a">Иә, бірден тазалау керек</option><option value="b">Алдымен сумен шайып, тісті тазалауды біраз уақытқа кейінге қалдыру керек</option><option value="c">Ешқандай күтім қажет емес</option></select><button data-action="quiz">Жауапты тексеру</button><div class="result" id="quizResult" aria-live="polite">Жауапты таңдаңыз.</div></section>
+<section class="card full"><h2>Маңызды ескерту</h2><p>Бұл құрал ағартуға, диагноз қоюға немесе ем тағайындауға арналмаған. Тіс ауыруы, қайталанатын сезімталдық, қызыл иек қанауы немесе көрінетін өзгерістер болса, стоматологқа қаралыңыз. Тәтті тағамнан кейін тісті міндетті түрде дереу тазалау қажет емес; күнделікті тұрақты күтім маңызды.</p><p class="hint">Негізі: WHO — бос қанттарды шектеу; NIDCR — кариес механизмі мен фтордың рөлі; ADA — тамақтану және қышқылдық эрозия.</p></section>
+</div></main><footer>SweetSmile · Оқу және профилактикалық мақсаттағы цифрлық прототип</footer>
+<script>
+(function () {
+  "use strict";
+  const tasks = [
+    "Күніне екі рет фторлы тіс пастасымен тазалау",
+    "Тісаралық кеңістікті жіппен немесе аралық щеткамен тазалау",
+    "Тамақтану арасында негізгі сусын ретінде су таңдау",
+    "Қант қосылған сусынның орнына қантсыз балама таңдау",
+    "Тәтті тіскебасарды күні бойы жиі-жиі жемей, тұтыну жиілігін азайту",
+    "Қышқыл сусыннан кейін ауызды сумен шаю және бірден қатты тазаламау",
+    "Профилактикалық стоматологиялық тексеруді жоспарлау"
+  ];
+  const $ = id => document.getElementById(id);
+  let memoryTasks = [];
+
+  function loadTasks() {
+    try {
+      const raw = window.localStorage.getItem("ss_tasks");
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter(n => Number.isInteger(n) && n >= 0 && n < tasks.length) : [];
+    } catch (e) {
+      return memoryTasks.slice();
+    }
+  }
+  function saveTasks(items) {
+    memoryTasks = items.slice();
+    try { window.localStorage.setItem("ss_tasks", JSON.stringify(items)); } catch (e) {}
+  }
+  function updateProgress(done) {
+    $("progress").style.width = (done.length / tasks.length * 100) + "%";
+    $("progressText").textContent = done.length + " / " + tasks.length + " орындалды";
+  }
+  function renderTasks() {
+    const done = loadTasks();
+    const root = $("tasks");
+    root.innerHTML = "";
+    tasks.forEach((task, index) => {
+      const label = document.createElement("label");
+      label.style.fontWeight = "500";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.style.width = "auto";
+      checkbox.style.marginRight = "9px";
+      checkbox.checked = done.includes(index);
+      checkbox.addEventListener("change", () => {
+        let next = loadTasks();
+        next = checkbox.checked
+          ? Array.from(new Set(next.concat(index)))
+          : next.filter(x => x !== index);
+        saveTasks(next);
+        updateProgress(next);
+      });
+      label.appendChild(checkbox);
+      label.appendChild(document.createTextNode(task));
+      root.appendChild(label);
+    });
+    updateProgress(done);
+  }
+  function audit() {
+    const s = Number($("sweet").value);
+    const d = Number($("drink").value);
+    const b = Number($("brush").value);
+    const i = Number($("inter").value);
+    const v = Number($("visit").value);
+    const total = s + d + b + i + v;
+    const level = total <= 3 ? "Төменірек мінез-құлық тәуекелі" :
+      total <= 7 ? "Орташа мінез-құлық тәуекелі" : "Назар аударуды қажет етеді";
+    const cls = total <= 3 ? "green" : total <= 7 ? "amber" : "pink";
+    const tips = [];
+    if (s >= 2) tips.push("Тәтті тіскебасарлардың санын азайтып, оларды күні бойы жиі тұтынбауға тырысыңыз.");
+    if (d >= 2) tips.push("Қант қосылған сусындарды сумен алмастырыңыз.");
+    if (b > 0) tips.push("Фторлы пастамен күніне екі рет тазалау әдетін қалыптастырыңыз.");
+    if (i > 0) tips.push("Тісаралық тазалауды күнделікті күтімге қосыңыз.");
+    if (v > 0) tips.push("Профилактикалық тексеруге жазылыңыз.");
+    if (!tips.length) tips.push("Жақсы әдеттерді жалғастырыңыз және жоспарлы тексеруді ұмытпаңыз.");
+    const box = $("auditResult");
+    box.replaceChildren();
+    const metric = document.createElement("div");
+    metric.className = "metric " + cls;
+    metric.textContent = level;
+    const p = document.createElement("p");
+    p.textContent = "Әдеттер индикаторы: " + total + "/12. Бұл клиникалық қауіп шкаласы емес, тек жауаптарға негізделген ақпараттық бағалау.";
+    const strong = document.createElement("strong");
+    strong.textContent = "Сізге ұсынылатын қадамдар:";
+    const ul = document.createElement("ul");
+    tips.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    box.append(metric, p, strong, ul);
+  }
+  function sugarCalc() {
+    const raw = $("grams").value.trim();
+    const g = Number(raw);
+    const n = Number($("servings").value);
+    const box = $("sugarResult");
+    if (raw === "" || !Number.isFinite(g) || g < 0 || g > 300) {
+      box.textContent = "0–300 г аралығында қант мөлшерін енгізіңіз.";
+      return;
+    }
+    const sum = g * n;
+    box.innerHTML = "";
+    const metric = document.createElement("div");
+    metric.className = "metric";
+    metric.textContent = sum.toFixed(1) + " г";
+    const p = document.createElement("p");
+    p.innerHTML = "Жалпы қант мөлшері ≈ <b>" + (sum / 4).toFixed(1) + " шай қасық</b>.";
+    const note = document.createElement("p");
+    note.textContent = "Бұл есеп қаптамадағы қант мөлшерін түсіндіруге көмектеседі. Тіс үшін мөлшермен қатар қабылдау жиілігі де маңызды.";
+    box.append(metric, p, note);
+  }
+  function checkQuiz() {
+    const answer = $("quiz").value;
+    const box = $("quizResult");
+    if (!answer) {
+      box.textContent = "Алдымен жауап нұсқасын таңдаңыз.";
+      return;
+    }
+    box.innerHTML = answer === "b"
+      ? '<b class="green">Дұрыс!</b> Қышқыл әсерінен эмаль уақытша жұмсаруы мүмкін. Ауызды сумен шайып, тісті бірден қатты ысқыламаңыз.'
+      : '<b class="amber">Қайта ойланып көріңіз.</b> Қышқыл сусыннан кейін эмаль уақытша жұмсаруы мүмкін; дұрыс жауап — сумен шаю және тісті тазалауды кейінге қалдыру.';
+  }
+  function resetTasks() {
+    saveTasks([]);
+    renderTasks();
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelector('[data-action="audit"]').addEventListener("click", audit);
+    document.querySelector('[data-action="sugar"]').addEventListener("click", sugarCalc);
+    document.querySelector('[data-action="reset"]').addEventListener("click", resetTasks);
+    document.querySelector('[data-action="quiz"]').addEventListener("click", checkQuiz);
+    renderTasks();
+  });
+})();
+</script>
+<style>
+#smileGame{margin:30px 0 10px;padding:22px;background:linear-gradient(145deg,#fff0f7,#f4efff);border:1px solid #f2c5dc;border-radius:22px;color:#57334c;text-align:center}
+#smileGame h2{color:#cf4f91}
+#smileGame .sg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+#smileGame .sg-stat{background:#fff;padding:10px 4px;border-radius:12px;font-size:13px}
+#smileGame .sg-stat strong{display:block;color:#d34f91;font-size:21px;margin-top:4px}
+#sgCanvas{display:block;width:100%;max-width:560px;height:auto;margin:12px auto;background:#fff;border:2px solid #f1b6d2;border-radius:16px;touch-action:none}
+#smileGame .sg-btn{background:#d65394;color:white;border:0;padding:11px 17px;border-radius:11px;margin:5px;font-weight:bold;cursor:pointer}
+#smileGame .sg-btn:disabled{opacity:.55}
+#sgMessage{min-height:24px;color:#a43b75;font-weight:bold}
+#smileGame .sg-help{background:#fff;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+</style>
+<section id="smileGame">
+  <h2>🦷 Тіс тазалау шебері</h2>
+  <p>Қақты щеткамен тазалап, үш деңгейден өт!</p>
+  <div class="sg-stats">
+    <div class="sg-stat">Ұпай<strong id="sgScore">0</strong></div>
+    <div class="sg-stat">Уақыт<strong id="sgTime">45</strong></div>
+    <div class="sg-stat">Деңгей<strong id="sgLevel">1 / 3</strong></div>
+  </div>
+  <canvas id="sgCanvas" width="560" height="350"></canvas>
+  <p id="sgMessage">«Ойынды бастау» батырмасын бас!</p>
+  <button class="sg-btn" id="sgStart">Ойынды бастау</button>
+  <button class="sg-btn" id="sgReset">Қайта бастау</button>
+  <div class="sg-help">Щетканы саусағыңмен немесе тышқанмен жүргізіп, тістегі қақтарды тазала. Қызыл иекке тимеуге тырыс. Әр қақ бірнеше рет щеткамен тазаланғанда кетеді.</div>
+</section>
+<script>
+(function(){
+ const canvas=document.getElementById("sgCanvas");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ const $=id=>document.getElementById(id);
+ let score=0,level=1,time=45,playing=false,timer=null,stains=[],brush={x:280,y:175,active:false};
+ const levels=[{count:8,radius:17,time:45},{count:12,radius:15,time:50},{count:17,radius:13,time:55}];
+ function makeStains(){
+   stains=[];
+   for(let i=0;i<levels[level-1].count;i++)stains.push({x:145+Math.random()*270,y:115+Math.random()*115,r:levels[level-1].radius,clean:0,done:false,color:["#b98243","#d6a52c","#9b6744"][i%3]});
+ }
+ function draw(){
+   ctx.clearRect(0,0,560,350);
+   ctx.fillStyle="#f8d9e5";ctx.beginPath();ctx.roundRect(35,35,490,280,35);ctx.fill();
+   ctx.fillStyle="#e98ba9";ctx.beginPath();ctx.roundRect(75,55,410,48,20);ctx.fill();ctx.beginPath();ctx.roundRect(75,247,410,48,20);ctx.fill();
+   ctx.fillStyle="#fffefa";ctx.strokeStyle="#d7c8bd";ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(120,75,320,180,35);ctx.fill();ctx.stroke();
+   ctx.strokeStyle="#eaded6";ctx.lineWidth=2;
+   for(let x=200;x<440;x+=80){ctx.beginPath();ctx.moveTo(x,78);ctx.lineTo(x,250);ctx.stroke();}
+   stains.forEach(s=>{if(s.done)return;ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.arc(s.x-4,s.y-4,s.r/3,0,Math.PI*2);ctx.fill();});
+   if(brush.active&&playing){ctx.save();ctx.translate(brush.x,brush.y);ctx.rotate(-.5);ctx.fillStyle="#d94d91";ctx.fillRect(-8,-40,16,78);ctx.fillStyle="#f5a9cd";ctx.fillRect(-18,-48,36,14);ctx.restore();}
+ }
+ function stats(){$("sgScore").textContent=score;$("sgTime").textContent=time;$("sgLevel").textContent=level+" / 3";}
+ function finish(won){clearInterval(timer);playing=false;brush.active=false;$("sgStart").disabled=false;$("sgMessage").textContent=won?"🏆 Жеңіс! Барлық деңгейден өттің! Ұпай: "+score:"Уақыт аяқталды! Ұпай: "+score+". Қайта байқап көр!";draw();}
+ function nextLevel(){if(level===3){finish(true);return;}level++;time=levels[level-1].time;makeStains();stats();$("sgMessage").textContent="Тамаша! "+level+"-деңгей басталды.";draw();}
+ function start(){
+   clearInterval(timer);score=0;level=1;time=levels[0].time;playing=true;brush.active=false;makeStains();stats();$("sgStart").disabled=true;$("sgMessage").textContent="Қақты щеткамен тазала!";draw();
+   timer=setInterval(()=>{time--;stats();if(time<=0)finish(false);},1000);
+ }
+ function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*560/r.width,y:(e.clientY-r.top)*350/r.height};}
+ function clean(x,y){
+   if(!playing)return;
+   if(y<105||y>245){score=Math.max(0,score-2);$("sgMessage").textContent="Қызыл иекке тимеуге тырыс! -2 ұпай";stats();draw();return;}
+   let hit=false;
+   stains.forEach(s=>{if(!s.done&&Math.hypot(x-s.x,y-s.y)<s.r+17){s.clean++;hit=true;if(s.clean>=5){s.done=true;score+=10;$("sgMessage").textContent="✨ Қақ тазаланды! +10 ұпай";}else{score++;$("sgMessage").textContent="Жақсы! Щетканы тағы жүргіз.";}}});
+   if(hit){stats();draw();if(stains.every(s=>s.done))nextLevel();}
+ }
+ canvas.addEventListener("pointerdown",e=>{if(!playing)return;e.preventDefault();brush.active=true;const p=pos(e);brush=p;brush.active=true;clean(p.x,p.y);draw();});
+ canvas.addEventListener("pointermove",e=>{if(!playing||!brush.active)return;e.preventDefault();const p=pos(e);brush.x=p.x;brush.y=p.y;clean(p.x,p.y);draw();});
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>canvas.addEventListener(ev,()=>{brush.active=false;draw();}));
+ $("sgStart").addEventListener("click",start);$("sgReset").addEventListener("click",start);draw();
+})();
+</script>
+
+</body></html>
